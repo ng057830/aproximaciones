@@ -6,23 +6,20 @@
   <title>Aproximaciones y errores — 3º ESO</title>
 
   <!-- KaTeX -->
-  <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-  <script defer
-    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-  <script defer
-    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body)"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body)"></script>
 
+  <!-- Tu CSS moderno (sin cambios) -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="header">
     <h1>🧮 Aproximaciones y errores</h1>
-    <p>Elige un valor real y los decimales de trabajo; después usa las pestañas para ver la recta, los errores o practicar.</p>
+    <p>Elige un valor real y los decimales; luego usa las pestañas para ver la recta, los errores o practicar.</p>
   </header>
 
-  <!-- Barra de entrada -->
   <section class="card input-card">
     <div class="row">
       <label for="valorReal">Valor real \(x\)</label>
@@ -44,14 +41,12 @@
     <small class="muted">El paso de la recta es \(10^{-d}\).</small>
   </section>
 
-  <!-- Pestañas -->
   <nav class="tabs">
     <button class="tab active" data-tab="recta">Recta</button>
     <button class="tab" data-tab="errores">Errores</button>
     <button class="tab" data-tab="practica">Práctica</button>
   </nav>
 
-  <!-- Contenido: Recta -->
   <section class="card tabpanel show" id="tab-recta">
     <div class="line-head">
       <div>Recta numérica</div>
@@ -63,9 +58,10 @@
     </div>
 
     <div class="zoom">
-      <label for="zoom">Zoom (marcas a cada lado):</label>
-      <input id="zoom" type="range" min="3" max="16" step="1" value="8" />
-      <span id="zoomVal">8</span>
+      <label for="zoom">Zoom (1 = ancha, 7 = detalle):</label>
+      <!-- NUEVO: niveles pedagógicos 1..7 -->
+      <input id="zoom" type="range" min="1" max="7" step="1" value="4" />
+      <span id="zoomVal">4</span>
     </div>
 
     <div class="line-wrap">
@@ -86,21 +82,11 @@
     </div>
   </section>
 
-  <!-- Contenido: Errores -->
   <section class="card tabpanel" id="tab-errores">
     <div class="grid3">
-      <div class="tile">
-        <h3>Defecto</h3>
-        <div id="vDef" class="value">—</div>
-      </div>
-      <div class="tile">
-        <h3>Exceso</h3>
-        <div id="vExc" class="value">—</div>
-      </div>
-      <div class="tile">
-        <h3>Redondeo</h3>
-        <div id="vRed" class="value">—</div>
-      </div>
+      <div class="tile"><h3>Defecto</h3><div id="vDef" class="value">—</div></div>
+      <div class="tile"><h3>Exceso</h3><div id="vExc" class="value">—</div></div>
+      <div class="tile"><h3>Redondeo</h3><div id="vRed" class="value">—</div></div>
     </div>
 
     <div class="formula">
@@ -118,7 +104,6 @@
     </table>
   </section>
 
-  <!-- Contenido: Práctica -->
   <section class="card tabpanel" id="tab-practica">
     <p>Escribe las tres aproximaciones para el \(x\) actual y pulsa <em>Comprobar</em>.</p>
     <div class="practice">
@@ -129,15 +114,6 @@
       <button id="btnNuevo" class="ghost">Nuevo</button>
     </div>
     <div id="feedback" class="feedback"></div>
-
-    <details class="help">
-      <summary>Recordatorios rápidos</summary>
-      <ul>
-        <li>\(\mathrm{def}_d(x)=\frac{\lfloor x\cdot10^d\rfloor}{10^d}\)</li>
-        <li>\(\mathrm{exc}_d(x)=\frac{\lceil x\cdot10^d\rceil}{10^d}\)</li>
-        <li>\(E_a=|x-\tilde x|\), \(\; E_r=\dfrac{E_a}{|x|}\)</li>
-      </ul>
-    </details>
   </section>
 
   <footer class="footer">
