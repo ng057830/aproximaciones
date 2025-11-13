@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aproximaciones y errores — 3º ESO</title>
+
+  <!-- KaTeX -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body)"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>🧮 Aproximaciones y errores</h1>
+    <p>Elige un valor real y los decimales de trabajo; después usa las pestañas para ver la recta, los errores o practicar.</p>
+  </header>
+
+  <!-- Barra de entrada -->
+  <section class="card input-card">
+    <div class="row">
+      <label for="valorReal">Valor real \(x\)</label>
+      <input id="valorReal" type="number" step="0.001" value="5.43" />
+    </div>
+    <div class="row">
+      <label for="decimales">Decimales \(d\)</label>
+      <select id="decimales">
+        <option value="0">0</option>
+        <option value="1" selected>1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+      </select>
+    </div>
+    <div class="row buttons">
+      <button id="btnMostrar">Mostrar</button>
+      <button id="btnAleatorio" class="ghost">Aleatorio</button>
+    </div>
+    <small class="muted">El paso de la recta es \(10^{-d}\).</small>
+  </section>
+
+  <!-- Pestañas -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="recta">Recta</button>
+    <button class="tab" data-tab="errores">Errores</button>
+    <button class="tab" data-tab="practica">Práctica</button>
+  </nav>
+
+  <!-- Contenido: Recta -->
+  <section class="card tabpanel show" id="tab-recta">
+    <div class="line-head">
+      <div>Recta numérica</div>
+      <div class="legend">
+        <span class="chip real">x real</span>
+        <span class="chip def">defecto</span>
+        <span class="chip exc">exceso</span>
+      </div>
+    </div>
+
+    <div class="zoom">
+      <label for="zoom">Zoom (marcas a cada lado):</label>
+      <input id="zoom" type="range" min="3" max="16" step="1" value="8" />
+      <span id="zoomVal">8</span>
+    </div>
+
+    <div class="line-wrap">
+      <svg id="svgLine" class="numberline" viewBox="0 0 960 240" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
+    <div class="bars">
+      <div class="bar">
+        <span>Distancia a defecto \(E_a^{\text{def}}\)</span>
+        <div class="progress"><div id="barDef"></div></div>
+        <code id="txtDistDef"></code>
+      </div>
+      <div class="bar">
+        <span>Distancia a exceso \(E_a^{\text{exc}}\)</span>
+        <div class="progress"><div id="barExc"></div></div>
+        <code id="txtDistExc"></code>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido: Errores -->
+  <section class="card tabpanel" id="tab-errores">
+    <div class="grid3">
+      <div class="tile">
+        <h3>Defecto</h3>
+        <div id="vDef" class="value">—</div>
+      </div>
+      <div class="tile">
+        <h3>Exceso</h3>
+        <div id="vExc" class="value">—</div>
+      </div>
+      <div class="tile">
+        <h3>Redondeo</h3>
+        <div id="vRed" class="value">—</div>
+      </div>
+    </div>
+
+    <div class="formula">
+      <div id="f1" class="latex"></div>
+      <div id="f2" class="latex"></div>
+    </div>
+
+    <table class="mini">
+      <thead>
+        <tr>
+          <th>Tipo</th><th>\(\tilde x\)</th><th>\(E_a\)</th><th>\(E_r\)</th><th>\(E_r\)%</th>
+        </tr>
+      </thead>
+      <tbody id="tablaErrores"></tbody>
+    </table>
+  </section>
+
+  <!-- Contenido: Práctica -->
+  <section class="card tabpanel" id="tab-practica">
+    <p>Escribe las tres aproximaciones para el \(x\) actual y pulsa <em>Comprobar</em>.</p>
+    <div class="practice">
+      <div><label>Defecto</label><input id="pDef" type="number" step="0.001"></div>
+      <div><label>Exceso</label><input id="pExc" type="number" step="0.001"></div>
+      <div><label>Redondeo</label><input id="pRed" type="number" step="0.001"></div>
+      <button id="btnCheck">Comprobar</button>
+      <button id="btnNuevo" class="ghost">Nuevo</button>
+    </div>
+    <div id="feedback" class="feedback"></div>
+
+    <details class="help">
+      <summary>Recordatorios rápidos</summary>
+      <ul>
+        <li>\(\mathrm{def}_d(x)=\frac{\lfloor x\cdot10^d\rfloor}{10^d}\)</li>
+        <li>\(\mathrm{exc}_d(x)=\frac{\lceil x\cdot10^d\rceil}{10^d}\)</li>
+        <li>\(E_a=|x-\tilde x|\), \(\; E_r=\dfrac{E_a}{|x|}\)</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer class="footer">
+    <small>Diseño responsivo, pensado para clase en móvil o PC.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
